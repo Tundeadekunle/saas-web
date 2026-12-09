@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-zb-dark: #0B100E;
+  --color-zb-surface: #121815;
+  --color-zb-card: #141A17;
+  --color-zb-border: rgba(255, 255, 255, 0.08);
+  --color-zb-mint: #35E6A0;
+  --color-zb-mint-hover: #28D892;
+  --color-zb-mint-dark: #25AE7B;
+  --color-zb-light: #F6F8F7;
+  --color-zb-light-card: #EBF0EE;
+  --color-zb-light-border: #DCE3E0;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #0B100E;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Signature ZeBeyond architectural engineering grid & ambient emerald glow */
+.zb-hero-glow {
+  background:
+    radial-gradient(58% 58% at 64% 48%, rgba(28, 150, 102, 0.36) 0%, rgba(14, 74, 51, 0.16) 46%, rgba(11, 16, 14, 0) 78%),
+    radial-gradient(45% 42% at 88% 12%, rgba(44, 210, 145, 0.17) 0%, rgba(11, 16, 14, 0) 72%),
+    #0B100E;
+}
+
+.zb-directory-glow {
+  background:
+    radial-gradient(52% 42% at 76% 18%, rgba(30, 158, 108, 0.32) 0%, rgba(15, 76, 53, 0.14) 50%, rgba(11, 16, 14, 0) 78%),
+    #0B100E;
+}
+
+.zb-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.zb-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 24, 18, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 24, 18, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.zb-mint-wash {
+  background:
+    radial-gradient(75% 110% at 82% 45%, rgba(115, 232, 186, 0.45) 0%, rgba(196, 243, 224, 0.28) 46%, rgba(235, 244, 240, 0.85) 100%),
+    linear-gradient(135deg, #EDF4F1 0%, #D9F2E7 55%, #C6EFE0 100%);
+}
+
+.zb-vnode-active {
+  background: linear-gradient(135deg, rgba(53, 230, 160, 0.24) 0%, rgba(20, 110, 76, 0.28) 100%);
+  box-shadow:
+    0 0 28px rgba(53, 230, 160, 0.22),
+    inset 0 0 18px rgba(53, 230, 160, 0.16);
+}
+
+.zb-vnode-idle {
+  background: rgba(18, 25, 22, 0.56);
+}
+
+.zb-vnode-idle:hover {
+  background: rgba(53, 230, 160, 0.1);
+}
+
+.zb-soft-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at center, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 74% at center, #000 58%, transparent 100%);
+}
+
+/* IsometricVehicleSvg physics-inspired motion animations */
+@keyframes zbRoadBob {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  35% {
+    transform: translate(1.2px, -1.8px);
+  }
+  70% {
+    transform: translate(0.4px, -0.5px);
+  }
+}
+
+@keyframes zbScooterGlide {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(1.8px, -2.2px) rotate(-1.6deg);
+  }
+}
+
+@keyframes zbWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zbSpeedStreak {
+  0% {
+    transform: translate(10px, -3.5px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate(-18px, 6.5px);
+    opacity: 0;
+  }
+}
+
+@keyframes zbBoatFloat {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-1.6deg);
+  }
+  50% {
+    transform: translate(1.6px, -2.8px) rotate(1.9deg);
+  }
+}
+
+@keyframes zbWakeRipple {
+  0% {
+    transform: translate(4px, 0px) scaleX(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-16px, 3px) scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes zbDroneHover {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-6.5px) rotate(1.1deg);
+  }
+}
+
+@keyframes zbDroneShadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scale(0.84);
+    opacity: 0.13;
+  }
+}
+
+@keyframes zbRotorSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zbCraneArticulate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-11deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes zbExcavatorDig {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes zbCabRumble {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-0.9px);
+  }
+}
+
+@keyframes zbAirflowWave {
+  0% {
+    transform: translate(0px, 0px) scale(0.85);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-15px, 6px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes zbSignalRing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes zbEnergyPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes zbVisorScan {
+  0%, 100% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes zbBrushSweep {
+  0% {
+    transform: scaleX(1) translateX(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(1.12) translateX(1.2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1) translateX(0px);
+    opacity: 0.9;
+  }
+}
+
+.zb-road-bob {
+  animation: zbRoadBob 1.35s ease-in-out infinite;
+}
+
+.zb-scooter-glide {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbScooterGlide 1.15s ease-in-out infinite;
+}
+
+.zb-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbWheelSpin 0.72s linear infinite;
+}
+
+.zb-speed-streak {
+  animation: zbSpeedStreak 1.1s linear infinite;
+}
+
+.zb-speed-streak-delay {
+  animation: zbSpeedStreak 1.1s linear 0.55s infinite;
+}
+
+.zb-boat-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbBoatFloat 2.8s ease-in-out infinite;
+}
+
+.zb-wake-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbWakeRipple 1.6s ease-out infinite;
+}
+
+.zb-wake-ripple-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbWakeRipple 1.6s ease-out 0.8s infinite;
+}
+
+.zb-drone-hover {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbDroneHover 2.2s ease-in-out infinite;
+}
+
+.zb-drone-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbDroneShadow 2.2s ease-in-out infinite;
+}
+
+.zb-rotor-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbRotorSpin 0.28s linear infinite;
+}
+
+.zb-fan-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbWheelSpin 0.9s linear infinite;
+}
+
+.zb-crane-arm {
+  transform-origin: 68px 58px;
+  animation: zbCraneArticulate 3.2s ease-in-out infinite;
+}
+
+.zb-excavator-boom {
+  transform-origin: 76px 46px;
+  animation: zbExcavatorDig 2.9s ease-in-out infinite;
+}
+
+.zb-cab-rumble {
+  animation: zbCabRumble 0.45s ease-in-out infinite;
+}
+
+.zb-airflow-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbAirflowWave 1.45s ease-out infinite;
+}
+
+.zb-airflow-wave-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbAirflowWave 1.45s ease-out 0.72s infinite;
+}
+
+.zb-signal-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbSignalRing 1.9s ease-out infinite;
+}
+
+.zb-signal-ring-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbSignalRing 1.9s ease-out 0.95s infinite;
+}
+
+.zb-energy-pulse {
+  animation: zbEnergyPulse 1.5s ease-in-out infinite;
+}
+
+.zb-visor-scan {
+  animation: zbVisorScan 1.7s ease-in-out infinite;
+}
+
+.zb-brush-sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zbBrushSweep 0.24s linear infinite;
+}
+
+/* Slightly energize motion when hovering parent card or chart point */
+.group:hover .zb-wheel-spin {
+  animation-duration: 0.38s;
+}
+
+.group:hover .zb-speed-streak,
+.group:hover .zb-speed-streak-delay {
+  animation-duration: 0.65s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zb-road-bob,
+  .zb-scooter-glide,
+  .zb-wheel-spin,
+  .zb-speed-streak,
+  .zb-speed-streak-delay,
+  .zb-boat-float,
+  .zb-wake-ripple,
+  .zb-wake-ripple-delay,
+  .zb-drone-hover,
+  .zb-drone-shadow,
+  .zb-rotor-spin,
+  .zb-fan-spin,
+  .zb-crane-arm,
+  .zb-excavator-boom,
+  .zb-cab-rumble,
+  .zb-airflow-wave,
+  .zb-airflow-wave-delay,
+  .zb-signal-ring,
+  .zb-signal-ring-delay,
+  .zb-energy-pulse,
+  .zb-visor-scan,
+  .zb-brush-sweep {
+    animation: none !important;
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B100E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23302A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #35E6A0;
+}
