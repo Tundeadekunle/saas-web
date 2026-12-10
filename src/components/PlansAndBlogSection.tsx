@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Hexagon, Check, ArrowLeft, ArrowRight } from 'lucide-react';
 import { PRICING_PLANS, BLOG_PAGES, type BlogArticle } from '../data/zebeyondData';
 import { BlogEngineeringScene } from './IconsAndLogos';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 interface PlansAndBlogSectionProps {
   onSelectPlan: (planName: string, billing: 'monthly' | 'yearly') => void;
@@ -14,6 +15,8 @@ export function PlansAndBlogSection({
 }: PlansAndBlogSectionProps) {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [blogPage, setBlogPage] = useState<number>(0);
+  const { ref: plansRef, visible: plansVisible } = useCardReveal<HTMLDivElement>();
+  const { ref: blogRef, visible: blogVisible } = useCardReveal<HTMLDivElement>();
 
   const currentArticles = BLOG_PAGES[blogPage] || BLOG_PAGES[0];
   const featuredArticle = currentArticles[0];
@@ -76,8 +79,11 @@ export function PlansAndBlogSection({
           </div>
 
           {/* 3-Column Pricing Cards (Center Pro card matches Image 4 verbatim!) */}
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-            {PRICING_PLANS.map((plan) => {
+          <div
+            ref={plansRef}
+            className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch"
+          >
+            {PRICING_PLANS.map((plan, idx) => {
               const price =
                 billing === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice;
 
@@ -85,7 +91,10 @@ export function PlansAndBlogSection({
                 return (
                   <div
                     key={plan.id}
-                    className="rounded-[12px] overflow-hidden bg-[#ECF1EF] text-[#111916] shadow-[0_28px_70px_rgba(0,0,0,0.5)] flex flex-col border border-[#35E6A0]/40"
+                    style={{ '--zb-delay': `${idx * 95}ms` } as CSSProperties}
+                    className={`zb-card-light zb-reveal ${
+                      plansVisible ? 'zb-reveal-visible' : ''
+                    } rounded-[12px] overflow-hidden bg-[#ECF1EF] text-[#111916] shadow-[0_28px_70px_rgba(0,0,0,0.5)] flex flex-col border border-[#35E6A0]/40`}
                   >
                     <div className="bg-[#2CC48C] text-[#08150F] text-center py-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
                       MOST POPULAR
@@ -100,7 +109,10 @@ export function PlansAndBlogSection({
                         </p>
 
                         <div className="mt-7 pt-6 border-t border-[#D6DFDB]">
-                          <div className="text-[32px] font-semibold tracking-[-0.025em] text-[#0E1713]">
+                          <div
+                            key={`${plan.id}-${billing}`}
+                            className="zb-price-swap text-[32px] font-semibold tracking-[-0.025em] text-[#0E1713]"
+                          >
                             {price}
                           </div>
                           <div className="mt-1 text-[12.5px] text-[#63726B]">
@@ -110,7 +122,7 @@ export function PlansAndBlogSection({
 
                         <button
                           onClick={() => onSelectPlan(plan.name, billing)}
-                          className="mt-6 w-full py-3 rounded-[7px] border border-[#C6D2CD] bg-[#E3EAE7] hover:bg-[#35E6A0] hover:border-[#35E6A0] text-[#0E1713] font-semibold text-[13.5px] transition-colors cursor-pointer"
+                          className="mt-6 w-full py-3 rounded-[7px] border border-[#C6D2CD] bg-[#E3EAE7] hover:bg-[#35E6A0] hover:border-[#35E6A0] active:scale-[0.985] text-[#0E1713] font-semibold text-[13.5px] transition-all duration-200 cursor-pointer"
                         >
                           {plan.cta}
                         </button>
@@ -142,9 +154,12 @@ export function PlansAndBlogSection({
               return (
                 <div
                   key={plan.id}
-                  className="rounded-[12px] bg-[#131A17] border border-white/[0.08] p-7 sm:p-8 flex flex-col justify-between hover:border-white/[0.15] transition-colors"
+                  style={{ '--zb-delay': `${idx * 95}ms` } as CSSProperties}
+                  className={`zb-card-dark zb-reveal ${
+                    plansVisible ? 'zb-reveal-visible' : ''
+                  } rounded-[12px] bg-[#131A17] border border-white/[0.08] p-7 sm:p-8 flex flex-col justify-between hover:border-[#35E6A0]/35`}
                 >
-                  <div>
+                  <div className="relative z-10">
                     <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
                       {plan.name}
                     </h3>
@@ -153,7 +168,10 @@ export function PlansAndBlogSection({
                     </p>
 
                     <div className="mt-7 pt-6 border-t border-white/[0.07]">
-                      <div className="text-[32px] font-semibold tracking-[-0.025em] text-white">
+                      <div
+                        key={`${plan.id}-${billing}`}
+                        className="zb-price-swap text-[32px] font-semibold tracking-[-0.025em] text-white"
+                      >
                         {price}
                       </div>
                       <div className="mt-1 text-[12.5px] text-[#7D8D86]">
@@ -165,7 +183,7 @@ export function PlansAndBlogSection({
 
                     <button
                       onClick={() => onSelectPlan(plan.name, billing)}
-                      className="mt-6 w-full py-3 rounded-[7px] border border-white/[0.14] bg-[#1A231F] hover:border-[#35E6A0]/60 hover:text-[#35E6A0] text-white font-medium text-[13.5px] transition-colors cursor-pointer"
+                      className="mt-6 w-full py-3 rounded-[7px] border border-white/[0.14] bg-[#1A231F] hover:border-[#35E6A0]/60 hover:text-[#35E6A0] active:scale-[0.985] text-white font-medium text-[13.5px] transition-all duration-200 cursor-pointer"
                     >
                       {plan.cta}
                     </button>
@@ -222,25 +240,32 @@ export function PlansAndBlogSection({
           </div>
 
           {/* Exact Asymmetric 4-Card Light Bento Grid */}
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <div
+            ref={blogRef}
+            className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5"
+          >
             {/* Left Large Featured Vertical Card */}
             <article
+              key={`${blogPage}-${featuredArticle.id}`}
               onClick={() => onReadArticle(featuredArticle)}
-              className="lg:col-span-6 rounded-[10px] overflow-hidden bg-[#F1F5F3] text-[#111916] flex flex-col cursor-pointer group shadow-[0_24px_60px_rgba(0,0,0,0.4)]"
+              style={{ '--zb-delay': '0ms' } as CSSProperties}
+              className={`lg:col-span-6 zb-card-light zb-reveal ${
+                blogVisible ? 'zb-reveal-visible' : ''
+              } rounded-[10px] overflow-hidden bg-[#F1F5F3] text-[#111916] flex flex-col cursor-pointer group shadow-[0_24px_60px_rgba(0,0,0,0.4)]`}
             >
               <div className="h-[270px] sm:h-[340px] lg:h-[365px] overflow-hidden bg-[#DDE5E1]">
                 <img
                   src={featuredArticle.image}
                   alt={featuredArticle.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                 />
               </div>
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#E0E8E4] text-[#4E5E57] text-[10px] font-semibold uppercase tracking-[0.09em]">
+                  <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#E0E8E4] text-[#4E5E57] text-[10px] font-semibold uppercase tracking-[0.09em] transition-colors duration-300 group-hover:bg-[#D2EAE0] group-hover:text-[#1B8D63]">
                     {featuredArticle.category}
                   </span>
-                  <h3 className="mt-4 text-[22px] sm:text-[25px] font-medium tracking-[-0.02em] leading-[1.24] text-[#0E1713] group-hover:text-[#1D966A] transition-colors">
+                  <h3 className="mt-4 text-[22px] sm:text-[25px] font-medium tracking-[-0.02em] leading-[1.24] text-[#0E1713] group-hover:text-[#1D966A] transition-colors duration-300">
                     {featuredArticle.title}
                   </h3>
                   <div className="mt-2.5 text-[12.5px] text-[#6A7972]">
@@ -250,40 +275,43 @@ export function PlansAndBlogSection({
 
                 <div className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#22A877]">
                   <span>Read article</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
                 </div>
               </div>
             </article>
 
             {/* Right Column: 3 Stacked Horizontal Cards */}
             <div className="lg:col-span-6 flex flex-col gap-3.5">
-              {sideArticles.map((article) => (
+              {sideArticles.map((article, idx) => (
                 <article
-                  key={article.id}
+                  key={`${blogPage}-${article.id}`}
                   onClick={() => onReadArticle(article)}
-                  className="flex-1 rounded-[10px] overflow-hidden bg-[#F1F5F3] text-[#111916] grid grid-cols-12 cursor-pointer group shadow-[0_18px_45px_rgba(0,0,0,0.32)]"
+                  style={{ '--zb-delay': `${85 + idx * 80}ms` } as CSSProperties}
+                  className={`flex-1 zb-card-light zb-reveal ${
+                    blogVisible ? 'zb-reveal-visible' : ''
+                  } rounded-[10px] overflow-hidden bg-[#F1F5F3] text-[#111916] grid grid-cols-12 cursor-pointer group shadow-[0_18px_45px_rgba(0,0,0,0.32)]`}
                 >
                   <div className="col-span-5 overflow-hidden min-h-[156px]">
                     {article.image ? (
                       <img
                         src={article.image}
                         alt={article.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                       />
                     ) : (
                       <BlogEngineeringScene
                         type={article.sceneType || 'off-highway'}
-                        className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                     )}
                   </div>
 
                   <div className="col-span-7 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-[4px] bg-[#E0E8E4] text-[#4E5E57] text-[9.5px] font-semibold uppercase tracking-[0.09em]">
+                      <span className="inline-block px-2 py-0.5 rounded-[4px] bg-[#E0E8E4] text-[#4E5E57] text-[9.5px] font-semibold uppercase tracking-[0.09em] transition-colors duration-300 group-hover:bg-[#D2EAE0] group-hover:text-[#1B8D63]">
                         {article.category}
                       </span>
-                      <h3 className="mt-2.5 text-[16px] sm:text-[18px] font-medium tracking-[-0.018em] leading-[1.28] text-[#0E1713] group-hover:text-[#1D966A] transition-colors line-clamp-2">
+                      <h3 className="mt-2.5 text-[16px] sm:text-[18px] font-medium tracking-[-0.018em] leading-[1.28] text-[#0E1713] group-hover:text-[#1D966A] transition-colors duration-300 line-clamp-2">
                         {article.title}
                       </h3>
                       <div className="mt-2 text-[11.5px] text-[#6A7972]">
@@ -293,7 +321,7 @@ export function PlansAndBlogSection({
 
                     <div className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#22A877]">
                       <span>Read article</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
                     </div>
                   </div>
                 </article>

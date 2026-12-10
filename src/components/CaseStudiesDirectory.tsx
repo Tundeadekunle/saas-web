@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type CSSProperties } from 'react';
 import { ArrowRight, ChevronDown, Check, X, ArrowLeft } from 'lucide-react';
 import {
   CASE_STUDIES,
@@ -7,7 +7,7 @@ import {
   type IndustryId,
   type CaseStudyItem,
 } from '../data/zebeyondData';
-import { IsometricVehicleSvg } from './IconsAndLogos';
+import { IsometricVehicleSvg, MovingCaseStudyVisual } from './IconsAndLogos';
 
 interface CaseStudiesDirectoryProps {
   initialIndustries: IndustryId[];
@@ -98,7 +98,7 @@ export function CaseStudiesDirectory({
             </button>
 
             {sortOpen && (
-              <div className="absolute right-0 mt-2 w-[170px] rounded-[8px] bg-[#121916] border border-white/[0.12] shadow-2xl p-1 z-30">
+              <div className="zb-dropdown-card absolute right-0 mt-2 w-[170px] rounded-[8px] bg-[#121916] border border-white/[0.12] shadow-2xl p-1 z-30">
                 {(
                   [
                     { id: 'newest', label: 'Newest first' },
@@ -154,7 +154,7 @@ export function CaseStudiesDirectory({
         {/* Sidebar + 4x3 Grid Layout (Exact Match to Image 1) */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Left 12-Industry Filter Sidebar */}
-          <aside className="lg:col-span-3 rounded-[10px] bg-[#121815]/95 border border-white/[0.08] p-5">
+          <aside className="lg:col-span-3 zb-card-enter zb-card-surface rounded-[10px] bg-[#121815]/95 border border-white/[0.08] p-5">
             <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.07]">
               <h2 className="text-[13.5px] font-medium text-[#E5ECE9]">
                 Choose industry:
@@ -202,46 +202,50 @@ export function CaseStudiesDirectory({
           {/* Right 4-Column Case Studies Grid */}
           <div className="lg:col-span-9">
             {filteredStudies.length === 0 ? (
-              <div className="rounded-[10px] border border-white/[0.08] bg-[#121815] p-12 text-center">
+              <div className="zb-card-swap rounded-[10px] border border-white/[0.08] bg-[#121815] p-12 text-center">
                 <p className="text-[15px] text-[#9BA9A2]">
                   No published case studies match the selected industry filters yet.
                 </p>
                 <button
                   onClick={() => setSelectedIndustries([])}
-                  className="mt-4 px-4 py-2 rounded-[6px] bg-[#35E6A0] text-[#08140F] text-[13px] font-semibold cursor-pointer"
+                  className="mt-4 px-4 py-2 rounded-[6px] bg-[#35E6A0] hover:bg-[#28D892] text-[#08140F] text-[13px] font-semibold transition-colors cursor-pointer"
                 >
                   Show all 12 case studies
                 </button>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-                {filteredStudies.map((item) => {
+                {filteredStudies.map((item, idx) => {
                   const badge = INDUSTRY_BADGE_STYLES[item.industry];
                   return (
                     <article
-                      key={item.id}
+                      key={`${sortBy}-${item.id}`}
                       onClick={() => onSelectCaseStudy(item)}
-                      className="group rounded-[10px] bg-[#141A17] border border-white/[0.07] hover:border-[#35E6A0]/45 p-4 flex flex-col justify-between transition-all cursor-pointer"
+                      style={{ '--zb-delay': `${Math.min(idx, 11) * 45}ms` } as CSSProperties}
+                      className="group zb-card-dark zb-card-enter rounded-[10px] bg-[#141A17] border border-white/[0.07] hover:border-[#35E6A0]/45 p-4 flex flex-col justify-between cursor-pointer"
                     >
-                      <div>
+                      <div className="relative z-10">
                         <div className="h-[108px] flex items-center justify-center overflow-hidden">
                           {item.image ? (
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-[140px] h-[102px] object-contain mix-blend-lighten zb-soft-vignette transition-transform duration-300 group-hover:scale-105"
-                            />
+                            <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-translate-y-1">
+                              <MovingCaseStudyVisual
+                                industry={item.industry}
+                                src={item.image}
+                                alt={item.title}
+                                className="w-[140px] h-[102px]"
+                              />
+                            </div>
                           ) : (
                             <IsometricVehicleSvg
                               type={item.svgVehicle || 'cv'}
-                              className="w-[130px] h-[94px] transition-transform duration-300 group-hover:scale-105"
+                              className="w-[130px] h-[94px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-translate-y-1"
                             />
                           )}
                         </div>
 
                         {/* Dual Tool + Color-Coded Industry Badge */}
                         <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#1E2622] border border-white/[0.06] text-[9px] font-semibold uppercase tracking-[0.06em] text-[#95A49D]">
+                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#1E2622] border border-white/[0.06] text-[9px] font-semibold uppercase tracking-[0.06em] text-[#95A49D] transition-colors duration-300 group-hover:border-white/[0.14]">
                             {item.tool}
                           </span>
                           <span
@@ -251,14 +255,14 @@ export function CaseStudiesDirectory({
                           </span>
                         </div>
 
-                        <h3 className="mt-3 text-[14px] font-medium text-[#EFF4F2] leading-snug group-hover:text-[#35E6A0] transition-colors line-clamp-2">
+                        <h3 className="mt-3 text-[14px] font-medium text-[#EFF4F2] leading-snug group-hover:text-[#35E6A0] transition-colors duration-300 line-clamp-2">
                           {item.title}
                         </h3>
                       </div>
 
-                      <div className="mt-5 pt-2.5 border-t border-white/[0.06] inline-flex items-center gap-1.5 text-[12px] font-medium text-[#35E6A0]">
+                      <div className="relative z-10 mt-5 pt-2.5 border-t border-white/[0.06] inline-flex items-center gap-1.5 text-[12px] font-medium text-[#35E6A0]">
                         <span>Read case study</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
                       </div>
                     </article>
                   );

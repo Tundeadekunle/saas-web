@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
   SOLUTION_TABS,
@@ -5,7 +6,8 @@ import {
   INDUSTRY_BADGE_STYLES,
   type CaseStudyItem,
 } from '../data/zebeyondData';
-import { IsometricVehicleSvg } from './IconsAndLogos';
+import { IsometricVehicleSvg, MovingCaseStudyVisual } from './IconsAndLogos';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 interface SolutionsSectionProps {
   activeTab: 'concept' | 'pro' | 'benchmarking';
@@ -61,6 +63,9 @@ export function SolutionsSection({
   onViewAllCaseStudies,
   onSelectCaseStudy,
 }: SolutionsSectionProps) {
+  const { ref: capsRef, visible: capsVisible } = useCardReveal<HTMLDivElement>();
+  const { ref: casesRef, visible: casesVisible } = useCardReveal<HTMLDivElement>();
+
   const currentSolution =
     SOLUTION_TABS.find((t) => t.id === activeTab) || SOLUTION_TABS[0];
 
@@ -119,19 +124,27 @@ export function SolutionsSection({
             Behind the solution - main functions
           </h2>
 
-          {/* 4-Column Hairline-Divided Capability Cards */}
-          <div className="mt-7 rounded-[10px] border border-[#DCE3E0] bg-[#EBF0EE] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE3E0] overflow-hidden">
-            {currentSolution.capabilities.map((cap) => (
+          {/* 4-Column Spaced Capability Cards */}
+          <div
+            ref={capsRef}
+            className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
+          >
+            {currentSolution.capabilities.map((cap, idx) => (
               <div
-                key={cap.title}
-                className="p-6 sm:p-7 flex flex-col justify-between min-h-[210px] hover:bg-[#E2EAE6] transition-colors group"
+                key={`${activeTab}-${cap.title}`}
+                style={{ '--zb-delay': `${idx * 75}ms` } as CSSProperties}
+                className={`group zb-card-light zb-reveal ${
+                  capsVisible ? 'zb-reveal-visible' : ''
+                } rounded-[10px] border border-[#DCE3E0] bg-[#EBF0EE] hover:bg-[#E2EAE6] hover:border-[#26B882]/45 p-6 sm:p-7 flex flex-col justify-between min-h-[210px] shadow-[0_10px_28px_rgba(14,32,24,0.04)]`}
               >
-                <CapabilityIcon type={cap.icon} />
+                <div className="w-fit transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-translate-y-0.5">
+                  <CapabilityIcon type={cap.icon} />
+                </div>
                 <div className="mt-10">
-                  <h3 className="text-[15.5px] font-medium text-[#111916] leading-snug">
+                  <h3 className="text-[15.5px] font-medium text-[#111916] leading-snug transition-colors duration-300 group-hover:text-[#1A8F63]">
                     {cap.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-[1.55] text-[#5B6B64]">
+                  <p className="mt-2 text-[12.5px] leading-[1.55] text-[#5B6B64] transition-colors duration-300 group-hover:text-[#3C4C45]">
                     {cap.detail}
                   </p>
                 </div>
@@ -166,34 +179,43 @@ export function SolutionsSection({
           </div>
 
           {/* 4 Dark Case Study Cards (Matching Image 5 bottom row) */}
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {featuredCases.map((item) => {
+          <div
+            ref={casesRef}
+            className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+          >
+            {featuredCases.map((item, idx) => {
               const badge = INDUSTRY_BADGE_STYLES[item.industry];
               return (
                 <article
-                  key={item.id}
+                  key={`${activeTab}-${item.id}`}
                   onClick={() => onSelectCaseStudy(item)}
-                  className="group rounded-[10px] bg-[#141A17] border border-white/[0.08] hover:border-[#35E6A0]/40 p-5 flex flex-col justify-between transition-all cursor-pointer shadow-[0_12px_30px_rgba(10,20,15,0.12)]"
+                  style={{ '--zb-delay': `${idx * 80}ms` } as CSSProperties}
+                  className={`group zb-card-dark zb-reveal ${
+                    casesVisible ? 'zb-reveal-visible' : ''
+                  } rounded-[10px] bg-[#141A17] border border-white/[0.08] hover:border-[#35E6A0]/45 p-5 flex flex-col justify-between cursor-pointer shadow-[0_12px_30px_rgba(10,20,15,0.12)]`}
                 >
-                  <div>
+                  <div className="relative z-10">
                     <div className="h-[118px] flex items-center justify-center overflow-hidden">
                       {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-[148px] h-[108px] object-contain mix-blend-lighten zb-soft-vignette transition-transform duration-300 group-hover:scale-105"
-                        />
+                        <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-translate-y-1">
+                          <MovingCaseStudyVisual
+                            industry={item.industry}
+                            src={item.image}
+                            alt={item.title}
+                            className="w-[148px] h-[108px]"
+                          />
+                        </div>
                       ) : (
                         <IsometricVehicleSvg
                           type={item.svgVehicle || 'cv'}
-                          className="w-[138px] h-[98px] transition-transform duration-300 group-hover:scale-105"
+                          className="w-[138px] h-[98px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-translate-y-1"
                         />
                       )}
                     </div>
 
                     {/* Dual Tool + Industry Badges */}
                     <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-[4px] bg-[#1E2622] border border-white/[0.06] text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#9AA8A1]">
+                      <span className="px-2 py-0.5 rounded-[4px] bg-[#1E2622] border border-white/[0.06] text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#9AA8A1] transition-colors duration-300 group-hover:border-white/[0.14]">
                         {item.tool}
                       </span>
                       <span
@@ -203,14 +225,14 @@ export function SolutionsSection({
                       </span>
                     </div>
 
-                    <h3 className="mt-3.5 text-[15px] font-medium text-white leading-snug group-hover:text-[#35E6A0] transition-colors">
+                    <h3 className="mt-3.5 text-[15px] font-medium text-white leading-snug group-hover:text-[#35E6A0] transition-colors duration-300">
                       {item.title}
                     </h3>
                   </div>
 
-                  <div className="mt-6 pt-3 border-t border-white/[0.06] inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#35E6A0]">
+                  <div className="relative z-10 mt-6 pt-3 border-t border-white/[0.06] inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#35E6A0]">
                     <span>Read case study</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
                   </div>
                 </article>
               );

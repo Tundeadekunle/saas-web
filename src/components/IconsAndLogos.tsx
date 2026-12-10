@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 export function ZeBeyondLogo({
   dark = true,
   className = '',
@@ -584,6 +586,392 @@ export function IsometricVehicleSvg({
         </svg>
       );
   }
+}
+
+/* Animated driving wrapper for the photorealistic Automotive EV render */
+export function MovingAutomotiveVisual({
+  src,
+  alt,
+  className = 'w-[148px] h-[108px]',
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const gradId = useId();
+  return (
+    <div className={`relative flex items-center justify-center ${className}`}>
+      {/* Moving isometric road dashes & forward headlight glow */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0.6">
+            <stop offset="0%" stopColor="#8CF5CA" stopOpacity="0.48" />
+            <stop offset="55%" stopColor="#35E6A0" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#35E6A0" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Subtle road lane surface guide aligned to the car's isometric travel vector */}
+        <line
+          x1="12"
+          y1="62"
+          x2="112"
+          y2="122"
+          stroke="rgba(53, 230, 160, 0.14)"
+          strokeWidth="1"
+        />
+
+        {/* Animated rushing road markings passing beneath the car */}
+        <path
+          d="M28 72 L46 83"
+          stroke="#35E6A0"
+          strokeOpacity="0.65"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          className="zb-road-dash"
+        />
+        <path
+          d="M52 86 L70 97"
+          stroke="#9EEFD0"
+          strokeOpacity="0.55"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-road-dash-delay-1"
+        />
+        <path
+          d="M74 99 L90 109"
+          stroke="#35E6A0"
+          strokeOpacity="0.55"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-road-dash-delay-2"
+        />
+
+        {/* Subtle forward LED headlight beam projection */}
+        <polygon
+          points="116,74 154,94 142,106 106,84"
+          fill={`url(#${gradId})`}
+          className="zb-headlight-pulse"
+        />
+      </svg>
+
+      {/* Cruising photorealistic EV render with suspension micro-motion */}
+      <img
+        src={src}
+        alt={alt}
+        className="relative z-10 w-full h-full object-contain mix-blend-lighten zb-soft-vignette zb-auto-drive"
+      />
+
+      {/* Aerodynamic slipstream wind streaks trailing behind the roofline */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M20 24 L42 37"
+          stroke="#35E6A0"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-auto-slipstream"
+        />
+        <path
+          d="M12 40 L31 51"
+          stroke="#4D7CFE"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          className="zb-auto-slipstream-delay"
+        />
+        <path
+          d="M44 16 L62 27"
+          stroke="#35E6A0"
+          strokeOpacity="0.7"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          className="zb-auto-slipstream-delay"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* Animated working & crawling wrapper for the photorealistic Off-Highway excavator */
+export function MovingOffHighwayVisual({
+  src,
+  alt,
+  className = 'w-[148px] h-[108px]',
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative flex items-center justify-center ${className}`}>
+      {/* Crawler track tread markings & ground engagement underneath */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <line
+          x1="22"
+          y1="72"
+          x2="88"
+          y2="112"
+          stroke="rgba(235, 127, 75, 0.16)"
+          strokeWidth="1"
+        />
+        <path
+          d="M34 78 L48 87"
+          stroke="#EB7F4B"
+          strokeOpacity="0.72"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          className="zb-track-tread"
+        />
+        <path
+          d="M50 88 L64 97"
+          stroke="#35E6A0"
+          strokeOpacity="0.58"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-track-tread-delay-1"
+        />
+        <path
+          d="M66 98 L80 107"
+          stroke="#EB7F4B"
+          strokeOpacity="0.6"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          className="zb-track-tread-delay-2"
+        />
+        {/* Active excavation ground ripple beneath bucket */}
+        <ellipse
+          cx="112"
+          cy="95"
+          rx="14"
+          ry="4.5"
+          stroke="#EB7F4B"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+          className="zb-energy-pulse"
+        />
+      </svg>
+
+      {/* Crawling & digging excavator render */}
+      <img
+        src={src}
+        alt={alt}
+        className="relative z-10 w-full h-full object-contain mix-blend-lighten zb-soft-vignette zb-oh-crawl"
+      />
+
+      {/* Foreground bucket dig kick-up particles & hydraulic telemetry pulse */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Active dig debris / dust arcs kicking off bucket teeth */}
+        <g className="zb-dig-particle">
+          <circle cx="101" cy="87" r="1.7" fill="#EB7F4B" />
+          <path
+            d="M96 84 Q91 80 87 82"
+            stroke="#F5B971"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+        </g>
+        <g className="zb-dig-particle-delay">
+          <circle cx="105" cy="91" r="1.4" fill="#35E6A0" />
+          <path
+            d="M99 91 Q93 88 89 91"
+            stroke="#EB7F4B"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+        </g>
+        {/* Subtle electro-hydraulic actuator pulse at boom elbow */}
+        <circle
+          cx="118"
+          cy="39"
+          r="3.2"
+          stroke="#35E6A0"
+          strokeWidth="1.2"
+          className="zb-signal-ring"
+        />
+        <circle cx="118" cy="39" r="1.5" fill="#35E6A0" className="zb-energy-pulse" />
+      </svg>
+    </div>
+  );
+}
+
+/* Animated tactical driving & LiDAR scan wrapper for the photorealistic 6x6 Defense UGV */
+export function MovingDefenseVisual({
+  src,
+  alt,
+  className = 'w-[148px] h-[108px]',
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const lidarGradId = useId();
+  const beamGradId = useId();
+  return (
+    <div className={`relative flex items-center justify-center ${className}`}>
+      {/* Rugged terrain tread marks & forward tactical headlamp beams */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={lidarGradId} x1="0" y1="0" x2="1" y2="0.6">
+            <stop offset="0%" stopColor="#35E6A0" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="#AE8CFA" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#AE8CFA" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={beamGradId} x1="0" y1="0" x2="1" y2="0.65">
+            <stop offset="0%" stopColor="#C4B5FD" stopOpacity="0.46" />
+            <stop offset="60%" stopColor="#35E6A0" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#35E6A0" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <line
+          x1="18"
+          y1="62"
+          x2="100"
+          y2="114"
+          stroke="rgba(174, 140, 250, 0.16)"
+          strokeWidth="1"
+        />
+
+        {/* Animated all-terrain tire tread & dust wake passing beneath the 6x6 */}
+        <path
+          d="M30 68 L46 78"
+          stroke="#AE8CFA"
+          strokeOpacity="0.7"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          className="zb-terrain-dust"
+        />
+        <path
+          d="M50 81 L66 91"
+          stroke="#35E6A0"
+          strokeOpacity="0.6"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-terrain-dust-delay-1"
+        />
+        <path
+          d="M70 94 L86 104"
+          stroke="#AE8CFA"
+          strokeOpacity="0.6"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          className="zb-terrain-dust-delay-2"
+        />
+
+        {/* Tactical forward headlamp cone */}
+        <polygon
+          points="102,74 148,96 134,109 94,84"
+          fill={`url(#${beamGradId})`}
+          className="zb-headlight-pulse"
+        />
+      </svg>
+
+      {/* All-terrain 6x6 armored UGV render with rugged suspension motion */}
+      <img
+        src={src}
+        alt={alt}
+        className="relative z-10 w-full h-full object-contain mix-blend-lighten zb-soft-vignette zb-def-drive"
+      />
+
+      {/* Foreground roof LiDAR terrain-scan sweep & kinetic slipstream streaks */}
+      <svg
+        viewBox="0 0 160 116"
+        className="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Autonomous roof optical/LiDAR sweep fan */}
+        <g className="zb-lidar-sweep">
+          <polygon
+            points="95,48 152,66 136,88"
+            fill={`url(#${lidarGradId})`}
+          />
+          <line
+            x1="95"
+            y1="48"
+            x2="146"
+            y2="75"
+            stroke="#35E6A0"
+            strokeOpacity="0.55"
+            strokeWidth="1.1"
+            strokeDasharray="3 3"
+          />
+        </g>
+        <circle cx="95" cy="48" r="1.7" fill="#35E6A0" className="zb-energy-pulse" />
+
+        {/* Rear kinetic wind / dust streaks */}
+        <path
+          d="M16 30 L35 42"
+          stroke="#AE8CFA"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="zb-auto-slipstream"
+        />
+        <path
+          d="M10 46 L26 56"
+          stroke="#35E6A0"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          className="zb-auto-slipstream-delay"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* Dispatcher for photorealistic Case Study vehicle renders in motion */
+export function MovingCaseStudyVisual({
+  industry,
+  src,
+  alt,
+  className = 'w-[148px] h-[108px]',
+}: {
+  industry: string;
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  if (industry === 'automotive') {
+    return <MovingAutomotiveVisual src={src} alt={alt} className={className} />;
+  }
+  if (industry === 'off-highway') {
+    return <MovingOffHighwayVisual src={src} alt={alt} className={className} />;
+  }
+  if (industry === 'defense') {
+    return <MovingDefenseVisual src={src} alt={alt} className={className} />;
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={`${className} object-contain mix-blend-lighten zb-soft-vignette`}
+    />
+  );
 }
 
 /* Editorial abstract-engineering thumbnail scenes for the 2 remaining blog cards */

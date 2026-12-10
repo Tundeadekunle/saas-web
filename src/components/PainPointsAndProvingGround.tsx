@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Lightbulb, Car, Square } from 'lucide-react';
 import {
   PAIN_POINTS,
@@ -7,6 +7,7 @@ import {
   type SCurvePoint,
 } from '../data/zebeyondData';
 import { IsometricVehicleSvg } from './IconsAndLogos';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 interface PainPointsAndProvingGroundProps {
   onContactClick: () => void;
@@ -52,6 +53,8 @@ export function PainPointsAndProvingGround({
   onContactClick,
 }: PainPointsAndProvingGroundProps) {
   const [hoveredPoint, setHoveredPoint] = useState<SCurvePoint | null>(null);
+  const { ref: painPointsRef, visible: painPointsVisible } = useCardReveal<HTMLDivElement>();
+  const { ref: provingGroundRef, visible: provingGroundVisible } = useCardReveal<HTMLDivElement>();
 
   return (
     <div className="bg-[#F6F8F7] text-[#111916]">
@@ -72,14 +75,22 @@ export function PainPointsAndProvingGround({
           </div>
 
           {/* 3-Column Problem Cards */}
-          <div className="mt-14 rounded-[10px] border border-[#DCE3E0] bg-[#EBF0EE] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE3E0] overflow-hidden">
-            {PAIN_POINTS.map((item) => (
+          <div
+            ref={painPointsRef}
+            className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+          >
+            {PAIN_POINTS.map((item, idx) => (
               <div
                 key={item.id}
-                className="p-7 sm:p-9 flex flex-col justify-between min-h-[210px] hover:bg-[#E4ECE9] transition-colors"
+                style={{ '--zb-delay': `${idx * 90}ms` } as CSSProperties}
+                className={`group zb-card-light zb-reveal ${
+                  painPointsVisible ? 'zb-reveal-visible' : ''
+                } rounded-[10px] border border-[#DCE3E0] bg-[#EBF0EE] hover:bg-[#E4ECE9] hover:border-[#2CB682]/45 p-7 sm:p-9 flex flex-col justify-between min-h-[210px] shadow-[0_10px_28px_rgba(14,32,24,0.04)]`}
               >
-                <PainPointIcon type={item.icon} />
-                <p className="mt-10 text-[15px] leading-[1.58] text-[#28352F] font-normal">
+                <div className="w-fit transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-translate-y-0.5">
+                  <PainPointIcon type={item.icon} />
+                </div>
+                <p className="mt-10 text-[15px] leading-[1.58] text-[#28352F] font-normal transition-transform duration-300 group-hover:translate-x-0.5">
                   {item.text}
                 </p>
               </div>
@@ -110,11 +121,16 @@ export function PainPointsAndProvingGround({
       {/* 3. AUTOMOTIVE PROVING GROUND + 2x2 KPI GRID + S-CURVE CHART */}
       <section className="py-16 lg:py-24 bg-[#F6F8F7]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[10px] border border-[#DCE3E0] bg-[#EFF4F2] overflow-hidden shadow-[0_12px_40px_rgba(14,32,24,0.04)]">
+          <div
+            ref={provingGroundRef}
+            className={`zb-reveal ${
+              provingGroundVisible ? 'zb-reveal-visible' : ''
+            } rounded-[10px] border border-[#DCE3E0] bg-[#EFF4F2] overflow-hidden shadow-[0_12px_40px_rgba(14,32,24,0.04)] transition-shadow duration-500 hover:shadow-[0_22px_54px_rgba(14,32,24,0.09)]`}
+          >
             {/* Top Bento Row */}
             <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#DCE3E0]">
               {/* Left Narrative Cell */}
-              <div className="lg:col-span-6 p-7 sm:p-10 lg:p-11 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#DCE3E0] bg-[#F3F7F5]">
+              <div className="lg:col-span-6 p-7 sm:p-10 lg:p-11 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#DCE3E0] bg-[#F3F7F5] transition-colors duration-300 hover:bg-[#F6FAF8]">
                 <div>
                   <span className="inline-flex items-center gap-1.5 bg-[#DCF0E7] text-[#22966B] text-[10.5px] font-semibold uppercase tracking-[0.09em] px-2.5 py-1 rounded-[5px]">
                     <Car className="w-3 h-3" />
@@ -133,7 +149,7 @@ export function PainPointsAndProvingGround({
                 <div className="mt-9">
                   <button
                     onClick={onContactClick}
-                    className="bg-[#35E6A0] hover:bg-[#28D892] text-[#08140F] font-semibold text-[13.5px] px-6 py-3 rounded-[6px] transition-colors cursor-pointer"
+                    className="bg-[#35E6A0] hover:bg-[#28D892] active:scale-[0.98] text-[#08140F] font-semibold text-[13.5px] px-6 py-3 rounded-[6px] transition-all duration-200 cursor-pointer"
                   >
                     Contact us
                   </button>
@@ -145,14 +161,19 @@ export function PainPointsAndProvingGround({
                 {PROVING_GROUND_KPIS.map((kpi, idx) => (
                   <div
                     key={kpi.value}
-                    className={`p-7 sm:p-9 flex flex-col justify-center ${
+                    style={{ '--zb-delay': `${100 + idx * 80}ms` } as CSSProperties}
+                    className={`group zb-card-cell-light zb-reveal ${
+                      provingGroundVisible ? 'zb-reveal-visible' : ''
+                    } p-7 sm:p-9 flex flex-col justify-center hover:bg-[#E6EFEA] ${
                       idx % 2 === 0 ? 'border-r border-[#DCE3E0]' : ''
                     } ${idx < 2 ? 'border-b border-[#DCE3E0]' : ''}`}
                   >
-                    <div className="text-[28px] sm:text-[34px] font-medium tracking-[-0.025em] text-[#101915] leading-tight">
+                    <div className="text-[28px] sm:text-[34px] font-medium tracking-[-0.025em] text-[#101915] leading-tight transition-all duration-300 group-hover:text-[#1D9468] group-hover:translate-x-0.5">
                       {kpi.value}
                     </div>
-                    <div className="mt-2 text-[13px] text-[#63726B]">{kpi.label}</div>
+                    <div className="mt-2 text-[13px] text-[#63726B] transition-colors duration-300 group-hover:text-[#3A4A43]">
+                      {kpi.label}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -252,11 +273,12 @@ export function PainPointsAndProvingGround({
                   {/* Hover Tooltip Card */}
                   {hoveredPoint && (
                     <div
+                      key={hoveredPoint.id}
                       style={{
                         left: `${Math.min(Math.max(hoveredPoint.x, 18), 80)}%`,
                         top: `${Math.max(hoveredPoint.y - 24, 14)}%`,
                       }}
-                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-full z-30 bg-[#0E1613] text-white px-3.5 py-2.5 rounded-[8px] border border-[#35E6A0]/35 shadow-xl min-w-[185px]"
+                      className="zb-tooltip-card pointer-events-none absolute -translate-x-1/2 -translate-y-full z-30 bg-[#0E1613] text-white px-3.5 py-2.5 rounded-[8px] border border-[#35E6A0]/35 shadow-xl min-w-[185px]"
                     >
                       <div className="text-[12px] font-semibold text-[#35E6A0]">
                         {hoveredPoint.label}

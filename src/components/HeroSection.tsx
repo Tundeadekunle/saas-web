@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { HERO_SECTORS, type IndustryId } from '../data/zebeyondData';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 interface HeroSectionProps {
   onContactClick: () => void;
@@ -36,6 +37,10 @@ export function HeroSection({
   onSectorClick,
 }: HeroSectionProps) {
   const [activeNode, setActiveNode] = useState<string>('concept');
+  const { ref: sectorStripRef, visible: sectorsVisible } = useCardReveal<HTMLDivElement>({
+    threshold: 0.05,
+    rootMargin: '0px',
+  });
 
   const activeInfo = HERO_NODES.find((n) => n.id === activeNode) || HERO_NODES[1];
 
@@ -310,8 +315,11 @@ export function HeroSection({
 
               {/* Subtle live telemetry pill reflecting hovered V-model block */}
               <div className="mt-1 flex justify-end">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111A16]/90 border border-[#35E6A0]/25 text-[11.5px] text-[#B8CBC2]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#35E6A0] shadow-[0_0_8px_#35E6A0]" />
+                <div
+                  key={activeNode}
+                  className="zb-card-swap inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111A16]/90 border border-[#35E6A0]/25 text-[11.5px] text-[#B8CBC2] shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#35E6A0] shadow-[0_0_8px_#35E6A0] animate-pulse" />
                   <span>{activeInfo.metric}</span>
                 </div>
               </div>
@@ -320,25 +328,31 @@ export function HeroSection({
         </div>
 
         {/* Bottom 6-Column Sector Strip */}
-        <div className="mt-12 lg:mt-16 rounded-[10px] border border-white/[0.08] bg-[#141A17] overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 divide-x divide-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-          {HERO_SECTORS.map((sector) => (
+        <div
+          ref={sectorStripRef}
+          className="mt-12 lg:mt-16 rounded-[10px] border border-white/[0.08] bg-[#141A17] overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 divide-x divide-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.45)] zb-card-surface"
+        >
+          {HERO_SECTORS.map((sector, idx) => (
             <button
               key={sector.id}
               onClick={() => onSectorClick(sector.id)}
-              className="group relative flex flex-col justify-between p-4 pt-5 pb-4 text-left bg-[#141A17] hover:bg-[#19221E] transition-colors cursor-pointer"
+              style={{ '--zb-delay': `${idx * 65}ms` } as CSSProperties}
+              className={`group zb-card-cell-dark zb-reveal ${
+                sectorsVisible ? 'zb-reveal-visible' : ''
+              } relative flex flex-col justify-between p-4 pt-5 pb-4 text-left bg-[#141A17] hover:bg-[#19221E] cursor-pointer`}
             >
               <div className="h-[104px] flex items-center justify-center overflow-hidden">
                 <img
                   src={sector.image}
                   alt={sector.label}
-                  className="w-[132px] h-[98px] object-contain mix-blend-lighten zb-soft-vignette transition-transform duration-300 group-hover:scale-105"
+                  className="w-[132px] h-[98px] object-contain mix-blend-lighten zb-soft-vignette transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-translate-y-1"
                 />
               </div>
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-[13px] font-medium text-[#CDD6D2] group-hover:text-[#35E6A0] transition-colors">
+                <span className="text-[13px] font-medium text-[#CDD6D2] group-hover:text-[#35E6A0] transition-colors duration-300">
                   {sector.label}
                 </span>
-                <span className="text-[11px] text-[#35E6A0] opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-[11px] text-[#35E6A0] opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
                   →
                 </span>
               </div>

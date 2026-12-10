@@ -87,7 +87,7 @@ export function Navbar({
             </button>
 
             {openDropdown === 'solutions' && (
-              <div className="absolute left-0 mt-2.5 w-[260px] rounded-[10px] bg-[#111815] border border-white/[0.1] shadow-2xl shadow-black/60 p-1.5 z-50">
+              <div className="zb-dropdown-card absolute left-0 mt-2.5 w-[260px] rounded-[10px] bg-[#111815] border border-white/[0.1] shadow-2xl shadow-black/60 p-1.5 z-50">
                 {[
                   {
                     id: 'concept' as const,
@@ -171,7 +171,7 @@ export function Navbar({
             </button>
 
             {openDropdown === 'company' && (
-              <div className="absolute right-0 mt-2.5 w-[220px] rounded-[10px] bg-[#111815] border border-white/[0.1] shadow-2xl shadow-black/60 p-1.5 z-50">
+              <div className="zb-dropdown-card absolute right-0 mt-2.5 w-[220px] rounded-[10px] bg-[#111815] border border-white/[0.1] shadow-2xl shadow-black/60 p-1.5 z-50">
                 {[
                   { label: 'Engineering Workflow', section: 'workflow' },
                   { label: 'Why Choose Us', section: 'why-us' },

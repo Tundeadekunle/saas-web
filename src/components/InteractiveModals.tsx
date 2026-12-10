@@ -18,7 +18,12 @@ import {
   type CaseStudyItem,
   type BlogArticle,
 } from '../data/zebeyondData';
-import { IsometricVehicleSvg, BlogEngineeringScene, ZeBeyondLogo } from './IconsAndLogos';
+import {
+  IsometricVehicleSvg,
+  MovingCaseStudyVisual,
+  BlogEngineeringScene,
+  ZeBeyondLogo,
+} from './IconsAndLogos';
 
 /* 1. Request a Quote / Contact / Book Demo Modal */
 export function QuoteModal({
@@ -48,11 +53,11 @@ export function QuoteModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[500px] rounded-[12px] bg-[#111815] border border-white/[0.12] p-6 sm:p-8 shadow-2xl relative"
+        className="zb-modal-card w-full max-w-[500px] rounded-[12px] bg-[#111815] border border-white/[0.12] p-6 sm:p-8 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -235,11 +240,11 @@ export function LiveDemoModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[780px] rounded-[12px] bg-[#0F1613] border border-[#35E6A0]/25 p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+        className="zb-modal-card w-full max-w-[780px] rounded-[12px] bg-[#0F1613] border border-[#35E6A0]/25 p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -339,7 +344,7 @@ export function LiveDemoModal({
           {/* Live Telemetry Outputs */}
           <div className="md:col-span-6 flex flex-col justify-between gap-3">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
+              <div className="zb-mini-card rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
                 <div className="flex items-center gap-1.5 text-[11px] text-[#84938C] uppercase tracking-wider">
                   <Gauge className="w-3.5 h-3.5 text-[#35E6A0]" />
                   <span>{cycle} Range</span>
@@ -350,7 +355,7 @@ export function LiveDemoModal({
                 </div>
               </div>
 
-              <div className="rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
+              <div className="zb-mini-card rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
                 <div className="flex items-center gap-1.5 text-[11px] text-[#84938C] uppercase tracking-wider">
                   <Zap className="w-3.5 h-3.5 text-[#35E6A0]" />
                   <span>Efficiency</span>
@@ -360,7 +365,7 @@ export function LiveDemoModal({
                 </div>
               </div>
 
-              <div className="rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
+              <div className="zb-mini-card rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
                 <div className="flex items-center gap-1.5 text-[11px] text-[#84938C] uppercase tracking-wider">
                   <Battery className="w-3.5 h-3.5 text-[#35E6A0]" />
                   <span>Consumption</span>
@@ -373,7 +378,7 @@ export function LiveDemoModal({
                 </div>
               </div>
 
-              <div className="rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
+              <div className="zb-mini-card rounded-[9px] bg-[#141C18] border border-white/[0.07] p-4">
                 <div className="flex items-center gap-1.5 text-[11px] text-[#84938C] uppercase tracking-wider">
                   <Leaf className="w-3.5 h-3.5 text-[#35E6A0]" />
                   <span>Material CO₂e</span>
@@ -387,7 +392,7 @@ export function LiveDemoModal({
               </div>
             </div>
 
-            <div className="rounded-[9px] bg-[#10261D] border border-[#35E6A0]/25 p-4 flex items-center justify-between">
+            <div className="zb-mini-card rounded-[9px] bg-[#10261D] border border-[#35E6A0]/25 p-4 flex items-center justify-between">
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-[#35E6A0]">
                   Estimated Battery BOM
@@ -452,11 +457,11 @@ export function SearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[580px] rounded-[12px] bg-[#111815] border border-white/[0.12] shadow-2xl overflow-hidden"
+        className="zb-modal-card w-full max-w-[580px] rounded-[12px] bg-[#111815] border border-white/[0.12] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08]">
@@ -554,11 +559,11 @@ export function CaseStudyDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[620px] rounded-[12px] bg-[#121916] border border-white/[0.12] overflow-hidden shadow-2xl relative"
+        className="zb-modal-card w-full max-w-[620px] rounded-[12px] bg-[#121916] border border-white/[0.12] overflow-hidden shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -568,12 +573,13 @@ export function CaseStudyDetailModal({
           <X className="w-4 h-4" />
         </button>
 
-        <div className="h-[200px] bg-[#141A17] border-b border-white/[0.08] flex items-center justify-center p-6">
+        <div className="h-[200px] bg-[#141A17] border-b border-white/[0.08] flex items-center justify-center p-6 overflow-hidden">
           {item.image ? (
-            <img
+            <MovingCaseStudyVisual
+              industry={item.industry}
               src={item.image}
               alt={item.title}
-              className="h-[160px] object-contain mix-blend-lighten"
+              className="w-[220px] h-[160px]"
             />
           ) : (
             <IsometricVehicleSvg
@@ -604,7 +610,10 @@ export function CaseStudyDetailModal({
 
           <div className="mt-6 grid grid-cols-3 gap-3 p-4 rounded-[9px] bg-[#0B100E] border border-white/[0.07]">
             {item.results.map((r) => (
-              <div key={r.metric}>
+              <div
+                key={r.metric}
+                className="zb-mini-card rounded-[7px] p-2.5 -m-1 border border-transparent hover:bg-[#131C18]"
+              >
                 <div className="text-[20px] font-semibold text-[#35E6A0]">
                   {r.value}
                 </div>
@@ -650,11 +659,11 @@ export function BlogReaderModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[680px] max-h-[88vh] overflow-y-auto rounded-[12px] bg-[#F4F7F6] text-[#111916] shadow-2xl relative"
+        className="zb-modal-card w-full max-w-[680px] max-h-[88vh] overflow-y-auto rounded-[12px] bg-[#F4F7F6] text-[#111916] shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -716,11 +725,11 @@ export function PortalLoginModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="zb-modal-backdrop fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[400px] rounded-[12px] bg-[#111815] border border-white/[0.12] p-7 shadow-2xl relative"
+        className="zb-modal-card w-full max-w-[400px] rounded-[12px] bg-[#111815] border border-white/[0.12] p-7 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button

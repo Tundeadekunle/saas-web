@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import {
   RefreshCw,
   BarChart3,
@@ -11,6 +11,7 @@ import {
   ThumbsUp,
 } from 'lucide-react';
 import { VMODEL_STAGES, WHY_CHOOSE_US_STATS } from '../data/zebeyondData';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 interface WorkflowAndWhyUsSectionProps {
   onBookDemo: () => void;
@@ -78,7 +79,7 @@ const VMODEL_GEOMETRY: Record<
 };
 
 function WhyStatIcon({ type }: { type: 'clock' | 'workflow' | 'co2' | 'hourglass' }) {
-  const cls = 'w-5 h-5 text-[#9AA8A1]';
+  const cls = 'w-5 h-5 text-[#9AA8A1] transition-colors duration-300 group-hover:text-[#35E6A0]';
   switch (type) {
     case 'clock':
       return <Clock className={cls} strokeWidth={1.6} />;
@@ -95,6 +96,9 @@ export function WorkflowAndWhyUsSection({
   onBookDemo,
 }: WorkflowAndWhyUsSectionProps) {
   const [activeIndex, setActiveIndex] = useState<number>(1); // Default: Concept exploration
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const { ref: calloutRef, visible: calloutVisible } = useCardReveal<HTMLDivElement>();
+  const { ref: whyUsRef, visible: whyUsVisible } = useCardReveal<HTMLDivElement>();
   const activeStage = VMODEL_STAGES[activeIndex];
   const activeGeom = VMODEL_GEOMETRY[activeStage.id];
 
@@ -159,19 +163,26 @@ export function WorkflowAndWhyUsSection({
             </button>
           </div>
 
-          <div className="w-full max-w-[540px] rounded-[10px] border border-white/[0.1] bg-[#121916]/90 backdrop-blur-md p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-            <div className="flex items-center justify-between gap-3">
-              <div className="w-9 h-9 rounded-[7px] border border-white/[0.12] bg-[#18211D] flex items-center justify-center text-[#35E6A0]">
-                <BarChart3 className="w-4 h-4" />
+          <div
+            ref={calloutRef}
+            className={`zb-reveal ${
+              calloutVisible ? 'zb-reveal-visible' : ''
+            } zb-card-dark w-full max-w-[540px] rounded-[10px] border border-white/[0.1] bg-[#121916]/90 backdrop-blur-md p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]`}
+          >
+            <div key={activeStage.id} className="zb-card-swap relative z-10">
+              <div className="flex items-center justify-between gap-3">
+                <div className="w-9 h-9 rounded-[7px] border border-white/[0.12] bg-[#18211D] flex items-center justify-center text-[#35E6A0]">
+                  <BarChart3 className="w-4 h-4" />
+                </div>
+                <span className="text-[11px] font-medium text-[#35E6A0] bg-[#35E6A0]/10 border border-[#35E6A0]/25 px-2.5 py-1 rounded-full">
+                  {activeStage.metric}
+                </span>
               </div>
-              <span className="text-[11px] font-medium text-[#35E6A0] bg-[#35E6A0]/10 border border-[#35E6A0]/25 px-2.5 py-1 rounded-full">
-                {activeStage.metric}
-              </span>
-            </div>
 
-            <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.62] text-[#D7E0DC]">
-              {activeStage.calloutText}
-            </p>
+              <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.62] text-[#D7E0DC]">
+                {activeStage.calloutText}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -241,27 +252,29 @@ export function WorkflowAndWhyUsSection({
               {VMODEL_STAGES.map((stage, idx) => {
                 const geom = VMODEL_GEOMETRY[stage.id];
                 const isActive = idx === activeIndex;
+                const isHighlighted = isActive || hoveredIndex === idx;
                 return (
                   <g
                     key={stage.id}
                     onClick={() => setActiveIndex(idx)}
-                    className="cursor-pointer group"
+                    onMouseEnter={() => setHoveredIndex(idx)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    className="cursor-pointer group zb-vmodel-node"
                   >
                     <polygon
                       points={geom.points}
-                      fill={isActive ? 'url(#vnodeActiveGrad)' : 'url(#vnodeIdleGrad)'}
-                      stroke={isActive ? '#35E6A0' : 'rgba(255,255,255,0.14)'}
-                      strokeWidth={isActive ? '1.8' : '1'}
-                      filter={isActive ? 'url(#vnodeGlow)' : undefined}
-                      className="transition-all duration-200"
+                      fill={isHighlighted ? 'url(#vnodeActiveGrad)' : 'url(#vnodeIdleGrad)'}
+                      stroke={isHighlighted ? '#35E6A0' : 'rgba(255,255,255,0.14)'}
+                      strokeWidth={isHighlighted ? '1.8' : '1'}
+                      filter={isHighlighted ? 'url(#vnodeGlow)' : undefined}
                     />
                     <text
                       x={geom.cx}
                       y={geom.cy}
                       textAnchor="middle"
-                      fill={isActive ? '#FFFFFF' : '#9AA8A1'}
+                      fill={isHighlighted ? '#FFFFFF' : '#9AA8A1'}
                       fontSize="12.5"
-                      fontWeight={isActive ? '600' : '400'}
+                      fontWeight={isHighlighted ? '600' : '400'}
                       fontFamily="Inter, sans-serif"
                     >
                       {stage.label}
@@ -276,7 +289,10 @@ export function WorkflowAndWhyUsSection({
         {/* WHY CHOOSE US Hairline-Divided Dark Bento Box (Matching Image 2 bottom half) */}
         <div
           id="why-us"
-          className="mt-20 lg:mt-24 rounded-[12px] border border-white/[0.08] bg-[#121815] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          ref={whyUsRef}
+          className={`zb-reveal ${
+            whyUsVisible ? 'zb-reveal-visible' : ''
+          } zb-card-surface mt-20 lg:mt-24 rounded-[12px] border border-white/[0.08] bg-[#121815] overflow-hidden grid grid-cols-1 lg:grid-cols-12`}
         >
           {/* Left Narrative Cell */}
           <div className="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.07]">
@@ -301,7 +317,7 @@ export function WorkflowAndWhyUsSection({
             <div className="mt-10">
               <button
                 onClick={onBookDemo}
-                className="bg-[#35E6A0] hover:bg-[#28D892] text-[#08140F] font-semibold text-[13.5px] px-6 py-3 rounded-[6px] transition-colors cursor-pointer shadow-[0_0_24px_rgba(53,230,160,0.18)]"
+                className="bg-[#35E6A0] hover:bg-[#28D892] active:scale-[0.98] text-[#08140F] font-semibold text-[13.5px] px-6 py-3 rounded-[6px] transition-all duration-200 cursor-pointer shadow-[0_0_24px_rgba(53,230,160,0.18)]"
               >
                 Book a demo
               </button>
@@ -313,21 +329,24 @@ export function WorkflowAndWhyUsSection({
             {WHY_CHOOSE_US_STATS.map((stat, idx) => (
               <div
                 key={stat.value}
-                className={`p-8 sm:p-10 flex flex-col justify-between min-h-[210px] hover:bg-[#161E1A] transition-colors ${
+                style={{ '--zb-delay': `${90 + idx * 85}ms` } as CSSProperties}
+                className={`group zb-card-cell-dark zb-reveal ${
+                  whyUsVisible ? 'zb-reveal-visible' : ''
+                } p-8 sm:p-10 flex flex-col justify-between min-h-[210px] hover:bg-[#161F1B] ${
                   idx % 2 === 0 ? 'sm:border-r border-white/[0.07]' : ''
                 } ${idx < 2 ? 'border-b border-white/[0.07]' : ''} ${
                   idx === 2 ? 'border-b sm:border-b-0 border-white/[0.07]' : ''
                 }`}
               >
-                <div className="w-10 h-10 rounded-[8px] border border-white/[0.08] bg-[#161E1B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-[8px] border border-white/[0.08] bg-[#161E1B] flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#35E6A0]/45 group-hover:bg-[#1A2A23] group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_22px_rgba(53,230,160,0.16)]">
                   <WhyStatIcon type={stat.icon} />
                 </div>
 
                 <div className="mt-10">
-                  <div className="text-[22px] sm:text-[25px] font-medium tracking-[-0.02em] text-white leading-snug">
+                  <div className="text-[22px] sm:text-[25px] font-medium tracking-[-0.02em] text-white leading-snug transition-all duration-300 group-hover:text-[#35E6A0] group-hover:translate-x-0.5">
                     {stat.value}
                   </div>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-[#84938C]">
+                  <p className="mt-2 text-[13px] leading-[1.55] text-[#84938C] transition-colors duration-300 group-hover:text-[#A5B4AD]">
                     {stat.description}
                   </p>
                 </div>

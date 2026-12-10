@@ -224,7 +224,7 @@ export default function App() {
 
       {/* Subtle Bottom-Right Toast for PDF Download */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-[9px] bg-[#121D18] border border-[#35E6A0]/40 text-[13px] text-white shadow-2xl">
+        <div className="zb-toast-card fixed bottom-6 right-6 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-[9px] bg-[#121D18] border border-[#35E6A0]/40 text-[13px] text-white shadow-2xl">
           <Download className="w-4 h-4 text-[#35E6A0]" />
           <span>{toast}</span>
         </div>
